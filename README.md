@@ -1,7 +1,3 @@
-# SLAM vs Dead Reckoning Comparison App
-
-A Flutter application that compares Inertial Dead Reckoning (DR) and SLAM-based localization methods for smartphone navigation.
-
 ## 🎯 Project Objective
 
 To develop a smartphone application that uses both Inertial Dead Reckoning (DR) and a SLAM-based method for localization, allowing comparison of the two approaches in real-world environments.
