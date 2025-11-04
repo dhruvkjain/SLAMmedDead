@@ -1,0 +1,40 @@
+name: slam_dead_reckoning
+description: A Flutter application comparing Inertial Dead Reckoning and SLAM-based localization.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Sensors
+  sensors_plus: ^7.0.0
+  
+  # ARCore integration (commented out until proper implementation)
+  # arcore_flutter_plugin: ^0.1.0
+  
+  # State management
+  provider: ^6.1.0
+  
+  # Math utilities
+  vector_math: ^2.1.4
+  
+  # Permissions
+  permission_handler: ^12.0.1
+  
+  # File handling for logging
+  path_provider: ^2.1.0
+  
+  # UI (Material Design only, no iOS cupertino)
+  fl_chart: ^1.1.1
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
