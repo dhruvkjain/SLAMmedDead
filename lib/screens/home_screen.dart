@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../services/dead_reckoning_service.dart';
 import '../widgets/trajectory_visualizer.dart';
 import '../widgets/stats_panel.dart';
+import '../widgets/camera_ar_view.dart';
 import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -97,6 +98,16 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
           ],
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.view_in_ar_rounded, color: Colors.black87),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const CameraARView()),
+              );
+            },
+            tooltip: 'AR View',
+          ),
           if (drService.isTracking && drService.isCalibrated)
             Padding(
               padding: const EdgeInsets.only(right: 8),

@@ -69,148 +69,26 @@ class _TrajectoryVisualizerState extends State<TrajectoryVisualizer> {
 
   Widget _buildToolbar(DeadReckoningService drService) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Colors.blue.shade50,
-            Colors.purple.shade50,
-          ],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-        border: Border(
-          bottom: BorderSide(color: Colors.blue.withOpacity(0.2), width: 2),
-        ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: const BoxDecoration(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        color: Colors.white,
       ),
       child: Row(
         children: [
-          Icon(Icons.scatter_plot_rounded, color: Colors.blue.shade700, size: 22),
-          const SizedBox(width: 10),
-          Text(
-            '3D Trajectory View',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-              color: Colors.grey.shade800,
-              letterSpacing: -0.5,
-            ),
-          ),
-          const SizedBox(width: 16),
-          if (drService.isTracking && !drService.isCalibrated)
-            Expanded(
-              child: Container(
-                height: 8,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  color: Colors.grey.shade300,
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: drService.calibrationProgress,
-                    backgroundColor: Colors.transparent,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.blue.shade600),
-                  ),
-                ),
-              ),
-            )
-          else
-            const Spacer(),
-          const SizedBox(width: 12),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: PopupMenuButton<ViewMode>(
-              icon: Icon(Icons.view_in_ar_rounded, color: Colors.blue.shade700, size: 20),
-              tooltip: 'View Mode',
-              onSelected: (mode) => setState(() => _viewMode = mode),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: ViewMode.perspective,
-                  child: Row(
-                    children: [
-                      Icon(Icons.view_in_ar_rounded, size: 18, color: _viewMode == ViewMode.perspective ? Colors.blue : Colors.grey),
-                      const SizedBox(width: 8),
-                      const Text('Perspective'),
-                    ],
-                  ),
-                ),
-                PopupMenuItem(
-                  value: ViewMode.topDown,
-                  child: Row(
-                    children: [
-                      Icon(Icons.grid_view_rounded, size: 18, color: _viewMode == ViewMode.topDown ? Colors.blue : Colors.grey),
-                      const SizedBox(width: 8),
-                      const Text('Top-Down'),
-                    ],
-                  ),
-                ),
-                PopupMenuItem(
-                  value: ViewMode.side,
-                  child: Row(
-                    children: [
-                      Icon(Icons.view_agenda_rounded, size: 18, color: _viewMode == ViewMode.side ? Colors.blue : Colors.grey),
-                      const SizedBox(width: 8),
-                      const Text('Side View'),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const Icon(Icons.route, size: 18, color: Colors.black87),
           const SizedBox(width: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: IconButton(
-              icon: Icon(
-                _show3D ? Icons.view_in_ar_rounded : Icons.grid_on_rounded,
-                color: Colors.blue.shade700,
-                size: 20,
-              ),
-              tooltip: _show3D ? '2D View' : '3D View',
-              onPressed: () => setState(() => _show3D = !_show3D),
-            ),
+          const Text('Trajectory', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          const Spacer(),
+          IconButton(
+            icon: Icon(_show3D ? Icons.view_in_ar_rounded : Icons.grid_on_rounded, size: 20, color: Colors.black87),
+            onPressed: () => setState(() => _show3D = !_show3D),
+            tooltip: _show3D ? '2D' : '3D',
           ),
-          const SizedBox(width: 8),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: IconButton(
-              icon: Icon(Icons.refresh_rounded, color: Colors.orange.shade700, size: 20),
-              tooltip: 'Reset View',
-              onPressed: _resetView,
-            ),
+          IconButton(
+            icon: const Icon(Icons.refresh_rounded, size: 20, color: Colors.black87),
+            onPressed: _resetView,
+            tooltip: 'Reset',
           ),
         ],
       ),
@@ -355,11 +233,7 @@ class TrajectoryPainter extends CustomPainter {
       }
     }
 
-    // Draw legend
-    _drawLegend(canvas, size);
-    
-    // Draw info
-    _drawInfo(canvas, size);
+    // Simplified UI: no legend or info overlays
   }
 
   void _drawGrid(Canvas canvas, Size size, Offset center) {
@@ -888,18 +762,14 @@ class TrajectoryPainter extends CustomPainter {
     final scaleX = rangeX > 0 ? (size.width * 0.8) / rangeX : 50.0;
     final scaleY = rangeY > 0 ? (size.height * 0.8) / rangeY : 50.0;
 
-    return scaleX < scaleY ? scaleX : scaleY;
+    // Prevent extreme zoom when trajectories are tiny
+    final rawScale = scaleX < scaleY ? scaleX : scaleY;
+    return rawScale.clamp(25.0, 200.0);
   }
 
   @override
   bool shouldRepaint(TrajectoryPainter oldDelegate) {
-    return oldDelegate.drPositions.length != drPositions.length ||
-           oldDelegate.slamPositions.length != slamPositions.length ||
-           oldDelegate.rotationX != rotationX ||
-           oldDelegate.rotationZ != rotationZ ||
-           oldDelegate.zoom != zoom ||
-           oldDelegate.pan != pan ||
-           oldDelegate.show3D != show3D ||
-           oldDelegate.viewMode != viewMode;
+    // Always repaint because positions may update without length changes
+    return true;
   }
 }

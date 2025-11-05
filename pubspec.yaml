@@ -13,6 +13,9 @@ dependencies:
   # Sensors
   sensors_plus: ^7.0.0
   
+  # Camera preview for AR overlay
+  camera: ^0.10.6
+  
   # ARCore integration (commented out until proper implementation)
   # arcore_flutter_plugin: ^0.1.0
   
